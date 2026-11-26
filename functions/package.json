@@ -1,0 +1,31 @@
+{
+  "name": "palgate-mcp-functions",
+  "private": true,
+  "type": "module",
+  "main": "lib/index.js",
+  "engines": {
+    "node": "24"
+  },
+  "scripts": {
+    "build": "tsc",
+    "build:watch": "tsc --watch",
+    "test": "npm run build && node --test",
+    "link": "npm run build && node scripts/link-device.mjs",
+    "open-gate": "npm run build && node scripts/open-gate.mjs",
+    "serve": "npm run build && firebase emulators:start --only functions --project demo-palgate",
+    "deploy": "firebase deploy --only functions",
+    "logs": "firebase functions:log"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/node": "^2.1.2",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "firebase-admin": "^14.5.1",
+    "firebase-functions": "^7.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "qrcode": "^1.5.4",
+    "typescript": "^7.0.2"
+  }
+}

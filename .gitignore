@@ -1,0 +1,7 @@
+node_modules/
+functions/lib/
+*.local
+*.local.*
+.secret.local
+firebase-debug*.log
+.firebase/
